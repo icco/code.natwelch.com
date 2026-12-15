@@ -6,6 +6,7 @@ require (
 	github.com/go-chi/chi/v5 v5.5.0
 	github.com/go-chi/cors v1.2.2
 	github.com/prometheus/client_golang v1.25.0
+	github.com/unrolled/secure v1.18.0
 	go.icco.me/gutil v1.1.3
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.73.0
 	go.uber.org/zap v1.28.0

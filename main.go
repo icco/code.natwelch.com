@@ -16,6 +16,7 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/cors"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
+	"github.com/unrolled/secure"
 	"go.icco.me/code.natwelch.com/code"
 	"go.icco.me/code.natwelch.com/static"
 	"go.icco.me/gutil/etag"
@@ -133,8 +134,12 @@ func envOr(key, def string) string {
 	return def
 }
 
+// csp allows the page's own script, styles, favicon and CSV fetches.
+const csp = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+
 func router(db *gorm.DB, user string) http.Handler {
 	r := chi.NewRouter()
+	r.Use(secure.New(secure.Options{ContentSecurityPolicy: csp}).Handler)
 	r.Use(etag.Handler(false))
 	r.Use(logging.Middleware(log.Desugar()))
 
